@@ -1,0 +1,3 @@
+'use client';
+import {useRouter} from 'next/navigation'; import {useApp} from '@/context/AppContext';
+export default function UniversalSearch(){const {searchQuery,setSearchQuery}=useApp(); const r=useRouter(); return <form onSubmit={e=>{e.preventDefault(); r.push(`/search?q=${encodeURIComponent(searchQuery)}`)}} className="flex items-center bg-zinc-100/80 rounded-full p-1 gap-1 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[var(--accent)]/40 focus-within:shadow-lg"><input value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} placeholder="ابحث عن هاتف، حاسوب، خدمة..." className="flex-1 min-w-0 bg-transparent px-4 outline-none text-sm font-semibold"/><button className="btn btn-ink !py-2">بحث</button></form>}

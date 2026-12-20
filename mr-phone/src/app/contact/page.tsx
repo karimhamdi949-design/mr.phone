@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export default function Contact(){const [sent,setSent]=useState(false); return <div className="pt-6 max-w-xl mx-auto"><h1 className="text-2xl font-black">اتصل بنا</h1><form onSubmit={e=>{e.preventDefault(); setSent(true)}} className="space-y-3 mt-5"><input required placeholder="اسمك" className="w-full border rounded-xl px-4 py-3"/><input required placeholder="بريدك" type="email" className="w-full border rounded-xl px-4 py-3"/><textarea required rows={4} placeholder="رسالتك" className="w-full border rounded-xl px-4 py-3"/><button className="w-full bg-black text-white py-3 rounded-full font-bold">{sent?'✅ تم الإرسال!':'إرسال'}</button></form></div>}

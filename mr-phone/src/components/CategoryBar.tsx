@@ -1,0 +1,2 @@
+import Link from 'next/link'; import {CATEGORIES} from '@/lib/demo-data';
+export default function CategoryBar(){return <div className="flex gap-2 overflow-x-auto no-scrollbar py-1">{CATEGORIES.map(c=><Link key={c.slug} href={`/explore?cat=${c.slug}`} className="shrink-0 flex items-center gap-2 bg-white border border-[var(--line)] hover:bg-[var(--ink)] hover:text-white hover:border-[var(--ink)] px-4 py-2.5 rounded-full text-sm font-bold"><span>{c.icon}</span>{c.ar}</Link>)}</div>}
